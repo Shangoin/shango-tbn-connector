@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shango-tbn-connector"
+version = "0.1.0"
+description = "MIT-licensed integration layer for TBN Protocol cryptographic attestation"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Shango MID", email = "team@shango.in"},
+]
+keywords = [
+    "ai-governance",
+    "cryptographic-attestation",
+    "tbn-protocol",
+    "salesforce",
+    "servicenow",
+    "compliance",
+    "runtime-enforcement",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "requests>=2.28.0",
+    # tbn-protocol will be added when published to PyPI
+    # "tbn-protocol>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://shango.in"
+Documentation = "https://shango.in/docs/tbn-connector"
+Repository = "https://github.com/shango-mid/shango-tbn-connector"
+Issues = "https://github.com/shango-mid/shango-tbn-connector/issues"
+Changelog = "https://github.com/shango-mid/shango-tbn-connector/blob/main/CHANGELOG.md"
+
+[project.entry-points.console_scripts]
+# Future: CLI tool for connector diagnostics
+# shango-tbn = "shango_tbn_connector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shango_tbn_connector*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "D", "UP", "B", "C4"]
+ignore = ["D100", "D104"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
